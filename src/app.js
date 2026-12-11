@@ -6,6 +6,48 @@ menuButton.addEventListener("click", () => {
   menuButton.setAttribute("aria-expanded", String(isOpen));
 });
 
+const navLinks = document.querySelectorAll(".nav-link");
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+const sections = [...navLinks]
+  .filter((link) => link.getAttribute("href") !== "#")
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${entry.target.id}`
+          );
+        });
+      }
+    });
+  },
+  {
+    rootMargin: "-20% 0px -65% 0px",
+  }
+);
+
+sections.forEach((section) => observer.observe(section));
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY < 150) {
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === "#");
+    });
+  }
+});
+
 const filterButtons = document.querySelectorAll(".filter-button");
 const projectCards = document.querySelectorAll(".project-card");
 
