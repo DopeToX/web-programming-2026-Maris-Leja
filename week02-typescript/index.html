@@ -118,7 +118,51 @@
           <button class="filter-button flex-1 rounded-lg border-0 bg-transparent px-[11px] py-[7px] text-xs font-bold text-[#6c7485] transition-colors hover:bg-[#f0f2f7] hover:text-[#172033] [&.active]:bg-[#f0f2f7] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" data-filter="done">Done</button>
         </div>
       </div>
+      <form id="projectForm" class="mb-6 rounded-xl border border-[#e5e9f2] bg-white p-5">
+        <h2 class="mb-4 text-lg font-bold text-[#172033]">Add new project</h2>
 
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="projectTitle" class="mb-1 block text-sm font-medium">Project title</label>
+            <input id="projectTitle" name="title" type="text" required
+              class="w-full rounded-lg border border-[#e5e9f2] px-3 py-2 text-sm">
+          </div>
+
+          <div>
+            <label for="projectCategory" class="mb-1 block text-sm font-medium">Category</label>
+            <select id="projectCategory" name="category" required
+              class="w-full rounded-lg border border-[#e5e9f2] px-3 py-2 text-sm">
+              <option value="Frontend">Frontend</option>
+              <option value="API">API</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Backend">Backend</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="projectDescription" class="mb-1 block text-sm font-medium">Description</label>
+            <textarea id="projectDescription" name="description" required
+              class="w-full rounded-lg border border-[#e5e9f2] px-3 py-2 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label for="projectDueDate" class="mb-1 block text-sm font-medium">Due date</label>
+            <input id="projectDueDate" name="dueDate" type="date" required
+              class="w-full rounded-lg border border-[#e5e9f2] px-3 py-2 text-sm">
+          </div>
+
+          <div>
+            <label for="projectProgress" class="mb-1 block text-sm font-medium">Progress (%)</label>
+            <input id="projectProgress" name="progress" type="number" min="0" max="100" value="0" required
+              class="w-full rounded-lg border border-[#e5e9f2] px-3 py-2 text-sm">
+          </div>
+        </div>
+
+        <button type="submit"
+          class="mt-4 rounded-lg bg-[#6d5dfc] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5948e8]">
+          Add project
+        </button>
+      </form>
       <div class="grid grid-cols-3 gap-[18px] max-[960px]:grid-cols-2 max-[640px]:grid-cols-1" id="projectGrid"></div>
     </section>
 
