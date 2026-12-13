@@ -1,13 +1,160 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>week02-typescript</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow Dashboard</title>
+</head>
+<body class="m-0 bg-[#f5f7fb] font-sans leading-normal text-[#172033]">
+  <header class="sticky top-0 z-50 border-b border-[#e5e9f2]/90 bg-white/90 backdrop-blur-[14px] max-[640px]:relative">
+    <div class="mx-auto flex min-h-[72px] w-[calc(100%-40px)] max-w-[1180px] items-center gap-7 max-[640px]:w-[calc(100%-28px)]">
+      <a class="inline-flex items-center gap-[10px] font-extrabold tracking-[-0.02em]" href="#">
+        <span class="grid size-[38px] shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#6d5dfc] to-[#8a7dff] text-[13px] text-white shadow-[0_8px_20px_rgba(109,93,252,0.28)]">CF</span>
+        <span>CampusFlow</span>
+      </a>
+
+      <button class="hidden size-[42px] rounded-[10px] border-0 bg-transparent p-[9px] max-[960px]:ml-auto max-[960px]:block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="my-[5px] block h-[2px] rounded-full bg-[#172033]"></span>
+        <span class="my-[5px] block h-[2px] rounded-full bg-[#172033]"></span>
+        <span class="my-[5px] block h-[2px] rounded-full bg-[#172033]"></span>
+      </button>
+
+      <nav class="main-nav ml-[18px] flex items-center gap-[6px] max-[960px]:absolute max-[960px]:top-[72px] max-[960px]:right-5 max-[960px]:left-5 max-[960px]:m-0 max-[960px]:hidden max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:rounded-[14px] max-[960px]:border max-[960px]:border-[#e5e9f2] max-[960px]:bg-white max-[960px]:p-[10px] max-[960px]:shadow-[0_18px_50px_rgba(34,45,78,0.08)] max-[960px]:[&.open]:flex" id="mainNav">
+        <a class="nav-link active rounded-[10px] px-3 py-[9px] text-sm font-semibold text-[#6c7485] transition-colors hover:bg-[#f1f3f8] hover:text-[#172033] [&.active]:bg-[#f1f3f8] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" href="#">Dashboard</a>
+        <a class="nav-link rounded-[10px] px-3 py-[9px] text-sm font-semibold text-[#6c7485] transition-colors hover:bg-[#f1f3f8] hover:text-[#172033] [&.active]:bg-[#f1f3f8] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" href="#projects">Projects</a>
+        <a class="nav-link rounded-[10px] px-3 py-[9px] text-sm font-semibold text-[#6c7485] transition-colors hover:bg-[#f1f3f8] hover:text-[#172033] [&.active]:bg-[#f1f3f8] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" href="#deadlines">Deadlines</a>
+        <a class="nav-link rounded-[10px] px-3 py-[9px] text-sm font-semibold text-[#6c7485] transition-colors hover:bg-[#f1f3f8] hover:text-[#172033] [&.active]:bg-[#f1f3f8] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" href="#resources">Resources</a>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-[10px] max-[960px]:ml-0">
+        <div class="grid size-[38px] shrink-0 place-items-center rounded-full bg-[#172033] text-xs font-extrabold text-white">AZ</div>
+        <div class="grid gap-px max-[640px]:hidden">
+          <strong class="text-[13px]">Alex Student</strong>
+          <span class="text-[11px] text-[#6c7485]">Web Programming</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bg-[radial-gradient(circle_at_15%_10%,rgba(109,93,252,0.14),transparent_34%),radial-gradient(circle_at_85%_0%,rgba(55,136,255,0.10),transparent_28%)] py-16 pb-12 max-[640px]:pt-[42px]">
+      <div class="mx-auto grid w-[calc(100%-40px)] max-w-[1180px] grid-cols-[1.4fr_.8fr] items-center gap-14 max-[960px]:grid-cols-1 max-[960px]:gap-7 max-[640px]:w-[calc(100%-28px)]">
+        <div>
+          <span class="mb-[10px] inline-block text-[11px] font-extrabold tracking-[0.14em] text-[#6d5dfc]">MONDAY WORKSPACE</span>
+          <h1 class="m-0 max-w-[760px] text-[clamp(42px,6vw,72px)] leading-[0.98] tracking-[-0.055em] max-[640px]:text-[43px]">Build, learn, and ship something useful.</h1>
+          <p class="mt-6 mb-0 max-w-[650px] text-lg text-[#6c7485] max-[640px]:text-base">Track your current web-development tasks, upcoming deadlines, and project progress in one place.</p>
+          <div class="mt-[30px] flex flex-wrap gap-3 max-[640px]:grid">
+            <a class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#6d5dfc] px-[18px] text-sm font-bold !text-white shadow-[0_12px_24px_rgba(109,93,252,0.24)] transition duration-150 hover:-translate-y-px hover:bg-[#5547df] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc] max-[640px]:w-full" href="#projects">View projects</a>
+            <a class="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#e5e9f2] bg-white px-[18px] text-sm font-bold text-[#172033] transition duration-150 hover:-translate-y-px hover:shadow-[0_10px_24px_rgba(34,45,78,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc] max-[640px]:w-full" href="#resources">Open resources</a>
+          </div>
+        </div>
+
+        <aside class="rounded-[22px] border border-white/60 bg-white/[0.78] p-6 shadow-[0_18px_50px_rgba(34,45,78,0.08)] backdrop-blur-[10px]">
+          <p class="mb-[18px] text-[13px] font-bold text-[#6c7485]">This week</p>
+          <div class="mb-[9px] flex items-center justify-between gap-4 text-[13px]">
+            <span class="text-[#6c7485]">Course progress</span>
+            <strong>68%</strong>
+          </div>
+          <div class="h-[9px] overflow-hidden rounded-full bg-[#eceef4]">
+            <div class="h-full rounded-full bg-gradient-to-r from-[#6d5dfc] to-[#8e80ff]" style="width: 68%"></div>
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-3 max-[640px]:grid-cols-1">
+            <div class="rounded-[14px] bg-[#f8fafc] px-[10px] py-4 text-center">
+              <strong class="block text-[21px]">4</strong><span class="mt-[3px] block text-[10px] text-[#6c7485]">Open tasks</span>
+            </div>
+            <div class="rounded-[14px] bg-[#f8fafc] px-[10px] py-4 text-center">
+              <strong class="block text-[21px]">2</strong><span class="mt-[3px] block text-[10px] text-[#6c7485]">Due soon</span>
+            </div>
+            <div class="rounded-[14px] bg-[#f8fafc] px-[10px] py-4 text-center">
+              <strong class="block text-[21px]">7</strong><span class="mt-[3px] block text-[10px] text-[#6c7485]">Completed</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mx-auto w-[calc(100%-40px)] max-w-[1180px] py-[34px] pb-4 max-[640px]:w-[calc(100%-28px)]">
+      <div class="mb-5 flex items-end justify-between gap-6 max-[640px]:flex-col max-[640px]:items-start">
+        <div><p class="mb-[10px] text-[11px] font-extrabold tracking-[0.14em] text-[#6d5dfc]">OVERVIEW</p><h2 class="m-0 text-[28px] tracking-[-0.035em]">Your workspace</h2></div>
+        <p class="m-0 max-w-[420px] text-sm text-[#6c7485] max-[640px]:max-w-none">A quick snapshot of what needs attention today.</p>
+      </div>
+      <div class="mb-5 flex items-center gap-4 rounded-[16px] border border-[#bcebd5] bg-[#edfaf3] p-4 shadow-sm">
+          <div class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#d2f3e2] text-[#168653]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="m-0 text-sm font-bold text-[#176b45]">You're on track!</h3>
+            <p class="mt-1 mb-0 text-xs text-[#438565]">Keep up the good work. Your projects are moving forward!</p>
+          </div>
+      </div>
+      <div class="grid grid-cols-4 gap-4 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1">
+        <article class="flex gap-[14px] rounded-[18px] border border-[#e5e9f2] bg-white p-5 shadow-[0_10px_30px_rgba(34,45,78,0.04)]">
+          <div class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f0edff] text-[11px] font-extrabold text-[#6d5dfc]">01</div>
+          <div><p class="mb-1 text-xs text-[#6c7485]">Active projects</p><strong class="block text-[26px] leading-[1.1]">3</strong><span class="mt-[7px] block text-[10px] font-bold text-[#1ca76f]">+1 this month</span></div>
+        </article>
+        <article class="flex gap-[14px] rounded-[18px] border border-[#e5e9f2] bg-white p-5 shadow-[0_10px_30px_rgba(34,45,78,0.04)]">
+          <div class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f0edff] text-[11px] font-extrabold text-[#6d5dfc]">02</div>
+          <div><p class="mb-1 text-xs text-[#6c7485]">Tasks completed</p><strong class="block text-[26px] leading-[1.1]">18</strong><span class="mt-[7px] block text-[10px] font-bold text-[#1ca76f]">+6 this week</span></div>
+        </article>
+        <article class="flex gap-[14px] rounded-[18px] border border-[#e5e9f2] bg-white p-5 shadow-[0_10px_30px_rgba(34,45,78,0.04)]">
+          <div class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f0edff] text-[11px] font-extrabold text-[#6d5dfc]">03</div>
+          <div><p class="mb-1 text-xs text-[#6c7485]">Quiz average</p><strong class="block text-[26px] leading-[1.1]">84%</strong><span class="mt-[7px] block text-[10px] font-bold text-[#6c7485]">Last 4 quizzes</span></div>
+        </article>
+        <article class="flex gap-[14px] rounded-[18px] border border-[#e5e9f2] bg-white p-5 shadow-[0_10px_30px_rgba(34,45,78,0.04)]">
+          <div class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f0edff] text-[11px] font-extrabold text-[#6d5dfc]">04</div>
+          <div><p class="mb-1 text-xs text-[#6c7485]">Focus time</p><strong class="block text-[26px] leading-[1.1]">7.5h</strong><span class="mt-[7px] block text-[10px] font-bold text-[#1ca76f]">+12% vs last week</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mx-auto w-[calc(100%-40px)] max-w-[1180px] py-[34px] pb-4 max-[640px]:w-[calc(100%-28px)]" id="projects">
+      <div class="mb-5 flex items-end justify-between gap-6 max-[640px]:flex-col max-[640px]:items-start">
+        <div><p class="mb-[10px] text-[11px] font-extrabold tracking-[0.14em] text-[#6d5dfc]">PROJECTS</p><h2 class="m-0 text-[28px] tracking-[-0.035em]">Current work</h2></div>
+        <div class="inline-flex gap-1 rounded-xl border border-[#e5e9f2] bg-white p-1 max-[640px]:w-full" aria-label="Project filters">
+          <button class="filter-button active flex-1 rounded-lg border-0 bg-transparent px-[11px] py-[7px] text-xs font-bold text-[#6c7485] transition-colors hover:bg-[#f0f2f7] hover:text-[#172033] [&.active]:bg-[#f0f2f7] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" data-filter="all">All</button>
+          <button class="filter-button flex-1 rounded-lg border-0 bg-transparent px-[11px] py-[7px] text-xs font-bold text-[#6c7485] transition-colors hover:bg-[#f0f2f7] hover:text-[#172033] [&.active]:bg-[#f0f2f7] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" data-filter="active">Active</button>
+          <button class="filter-button flex-1 rounded-lg border-0 bg-transparent px-[11px] py-[7px] text-xs font-bold text-[#6c7485] transition-colors hover:bg-[#f0f2f7] hover:text-[#172033] [&.active]:bg-[#f0f2f7] [&.active]:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" data-filter="done">Done</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-[18px] max-[960px]:grid-cols-2 max-[640px]:grid-cols-1" id="projectGrid"></div>
+    </section>
+
+    <section class="mx-auto grid w-[calc(100%-40px)] max-w-[1180px] grid-cols-[1.45fr_.75fr] gap-[18px] py-[34px] pb-16 max-[960px]:grid-cols-1 max-[640px]:w-[calc(100%-28px)]">
+      <section class="rounded-[18px] border border-[#e5e9f2] bg-white p-6" id="deadlines">
+        <div class="mb-5 flex items-center justify-between gap-6 max-[640px]:flex-col max-[640px]:items-start">
+          <div><p class="mb-[10px] text-[11px] font-extrabold tracking-[0.14em] text-[#6d5dfc]">DEADLINES</p><h2 class="m-0 text-[28px] tracking-[-0.035em]">Coming up</h2></div>
+          <a class="mt-[18px] inline-block text-xs font-extrabold text-[#6d5dfc] hover:text-[#5547df]" href="#">See all</a>
+        </div>
+        <div class="grid gap-1" id="deadlineList"></div>
+      </section>
+
+      <aside class="rounded-[18px] border border-[#e5e9f2] bg-white p-6" id="resources">
+        <p class="mb-[10px] text-[11px] font-extrabold tracking-[0.14em] text-[#6d5dfc]">RESOURCES</p>
+        <h2 class="m-0 text-[28px] tracking-[-0.035em]">Useful links</h2>
+        <p class="my-2 mb-[18px] text-[13px] text-[#6c7485]">Keep these close while working through the project.</p>
+        <div class="grid gap-2">
+          <a class="flex items-center gap-3 rounded-[13px] border border-[#e5e9f2] p-3 transition hover:border-[#cacfe0] hover:bg-[#f8fafc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" href="#"><span class="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-[#f0edff] text-[10px] font-extrabold text-[#6d5dfc]">01</span><span class="grid gap-[2px]"><strong class="text-xs">Course repository</strong><small class="text-[10px] text-[#6c7485]">Starter code and weekly tasks</small></span></a>
+          <a class="flex items-center gap-3 rounded-[13px] border border-[#e5e9f2] p-3 transition hover:border-[#cacfe0] hover:bg-[#f8fafc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" href="#"><span class="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-[#f0edff] text-[10px] font-extrabold text-[#6d5dfc]">02</span><span class="grid gap-[2px]"><strong class="text-xs">Reference notes</strong><small class="text-[10px] text-[#6c7485]">Quick examples and explanations</small></span></a>
+          <a class="flex items-center gap-3 rounded-[13px] border border-[#e5e9f2] p-3 transition hover:border-[#cacfe0] hover:bg-[#f8fafc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d5dfc]" href="#"><span class="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-[#f0edff] text-[10px] font-extrabold text-[#6d5dfc]">03</span><span class="grid gap-[2px]"><strong class="text-xs">Submission guide</strong><small class="text-[10px] text-[#6c7485]">Checklist before you submit</small></span></a>
+        </div>
+        <div class="mt-[18px] rounded-[13px] border border-[#f3e4b6] bg-[#fff8e8] p-[14px]">
+          <strong class="text-[11px] text-[#9a6c16]">Tip</strong>
+          <p class="mt-1 mb-0 text-[11px] text-[#735d34]">Use browser DevTools while migrating the page. Compare computed styles before and after each change.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#e5e9f2] bg-white">
+    <div class="mx-auto flex min-h-[74px] w-[calc(100%-40px)] max-w-[1180px] items-center justify-between gap-5 text-[11px] text-[#6c7485] max-[640px]:w-[calc(100%-28px)] max-[640px]:flex-col max-[640px]:items-start max-[640px]:py-[18px]">
+      <span>CampusFlow · Web Programming</span>
+      <span>Starter project for CSS → Tailwind migration</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>
